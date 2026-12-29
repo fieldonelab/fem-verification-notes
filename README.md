@@ -1,8 +1,19 @@
 # fem-verification-notes (`femverify`)
 
+[![test](https://github.com/fieldonelab/fem-verification-notes/actions/workflows/test.yml/badge.svg)](https://github.com/fieldonelab/fem-verification-notes/actions/workflows/test.yml)
+[![license: MIT](https://img.shields.io/badge/code-MIT-blue.svg)](LICENSE)
+
 오픈소스 유한요소 해석기 **CalculiX** 를 **해석해**와 맞춰 보는 검증 노트입니다. 외팔보(보 이론)와 구멍 뚫린 판(Kirsch)을 요소 종류와 격자 밀도를 바꿔 풀고, 어느 설정에서 해를 믿을 수 있는지 숫자와 그림으로 남겼습니다. 입력 생성·실행·결과 읽기·시험이 모두 스크립트이고 CI 가 실제 해석기를 설치해 돌립니다.
 
 > 필드원랩이 직접 만든 **견본**입니다. 형상·재료·하중은 임의의 교과서형 값이며 특정 제품·고객과 무관합니다.
+
+**3줄로 재현**
+
+```sh
+pip install -e ".[dev]"
+pytest -q --cov=femverify   # 시험 + 커버리지
+python scripts/run_all.py   # 해석 전부 + 결과 json + 그림
+```
 
 ![외팔보 수렴](figures/01_beam_convergence.png)
 
