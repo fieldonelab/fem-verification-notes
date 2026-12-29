@@ -2,7 +2,7 @@
 
 ![보 모달 해석](../figures/05_modal_beam.png)
 
-외팔보의 고유진동수·모드 형상을 **직접 만든 유한요소**(Euler–Bernoulli 보, 에르미트 3차 요소, 일관 질량 행렬)로 풀고 **해석해**와 맞춰 봅니다. CalculiX 없이 numpy·scipy 만으로 돕니다(`femverify/modal.py`).
+외팔보의 고유진동수·모드 형상을 **직접 만든 유한요소**(Euler–Bernoulli 보, 에르미트 3차 요소, 일관 질량 행렬)로 풀고 **해석해**와 맞춰 봅니다. CalculiX 없이 numpy·matplotlib(그림)만으로 돕니다(`femverify/modal.py`).
 
 ```sh
 pip install -e ".[dev]"
@@ -12,7 +12,7 @@ python scripts/make_modal_figures.py     # figures/05_modal_beam.png
 
 ## 모델
 
-- 절점당 처짐 w·회전 θ, 일반화 고유값 문제 `K φ = ω² M φ`(`scipy.linalg.eigh`).
+- 절점당 처짐 w·회전 θ, 일반화 고유값 문제 `K φ = ω² M φ`(질량 행렬 Cholesky 분해로 표준 고유값 문제로 바꿔 `numpy.linalg.eigh`).
 - 요소 강성·질량 행렬은 교과서 식(주석에 적음). 경계조건: 외팔보·양단 단순 지지·자유-자유(강체 모드 2개는 버림).
 - 해석해: `ω_n = (β_n L)² √(EI/(ρ A L⁴))`, β_n L 은 특성 방정식 `cos·cosh = ∓1`(외팔보 −1, 자유-자유 +1)의 근(시험에서 뉴턴법으로 다시 구해 대조).
 - 예제 단면·재료: 길이 0.5 m, 폭 20 mm, 두께 10 mm(굽힘 방향), 강재 규모의 E = 210 GPa, ρ = 7 850 kg/m³ — **교과서형 값이며 특정 제품과 무관**.

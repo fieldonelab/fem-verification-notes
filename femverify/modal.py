@@ -10,7 +10,6 @@ from __future__ import annotations
 from dataclasses import dataclass
 
 import numpy as np
-from scipy.linalg import eigh
 
 # 특성 방정식의 근 β_n L (공개 교과서 값; 아래 함수가 식으로 다시 구해 시험에서 대조한다)
 _BETAL = {
@@ -85,7 +84,11 @@ def modal_analysis(beam: Beam, n_el: int, bc: str = "cantilever", n_modes: int =
     K, M = assemble(beam, n_el)
     fixed = fixed_dofs(n_el, bc)
     free = [i for i in range(K.shape[0]) if i not in fixed]
-    w2, V = eigh(K[np.ix_(free, free)], M[np.ix_(free, free)])
+    Kf, Mf = K[np.ix_(free, free)], M[np.ix_(free, free)]
+    Lc = np.linalg.cholesky(Mf)                      # Mf = Lc Lcᵀ → 표준 고유값 문제로 바꿈(numpy 만 사용)
+    Li = np.linalg.inv(Lc)
+    w2, Y = np.linalg.eigh(Li @ Kf @ Li.T)
+    V = Li.T @ Y                                       # φ = L⁻ᵀ y, φᵀ M φ = I
     skip = 2 if bc == "free" else 0
     w2, V = w2[skip:skip + n_modes], V[:, skip:skip + n_modes]
     full = np.zeros((K.shape[0], V.shape[1]))
