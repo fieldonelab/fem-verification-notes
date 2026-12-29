@@ -13,7 +13,7 @@ jobs:
           python-version: "3.12"
           cache: pip
           cache-dependency-path: pyproject.toml
-      - name: CalculiX(해석기) 설치
-        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends calculix-ccx
+      - name: CalculiX(해석기)와 gmsh 가 쓰는 시스템 라이브러리 설치
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends calculix-ccx libglu1-mesa libxrender1 libxcursor1 libxft2 libxinerama1 libgl1
       - run: pip install -e ".[dev]"
       - run: pytest -q
