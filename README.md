@@ -51,12 +51,18 @@ python scripts/run_all.py   # 해석 전부 + 결과 json + 그림
 
 ![판 최대 응력](figures/02_plate_peak.png)
 
+## 보 진동(모달 해석) 예제
+
+![보 모달 해석](figures/05_modal_beam.png)
+
+CalculiX 없이(numpy 만) 외팔보의 고유진동수·모드 형상을 직접 만든 유한요소로 풀어 해석해와 맞춰 보는 예제입니다. 20개 요소에서 앞 3개 고유진동수가 해석해와 0.01 % 이내이고, 오차는 요소 수를 두 배로 할 때마다 약 1/16 로 줄어듭니다. 식·한계·시험은 [docs/modal.md](docs/modal.md), 코드는 `femverify/modal.py`.
+
 ## 써 보기
 
 ```sh
 python3 -m venv .venv && . .venv/bin/activate
 pip install -e ".[dev]"
-pytest -q                      # 해석해·입력 생성은 바로, ccx 가 있으면 실제로 다시 풀어 비교
+pytest -q                      # 27개(CalculiX 검증 15 + 모달 12). 해석해·입력 생성은 바로, ccx 가 있으면 실제로 다시 풀어 비교
 python scripts/run_all.py      # 해석 전부 + results/*.json + figures/*.png
 ```
 
