@@ -1,0 +1,21 @@
+[project]
+name = "femverify"
+version = "0.1.0"
+description = "CalculiX 를 해석해와 맞춰 보는 검증 노트(외팔보·구멍 뚫린 판) — 필드원랩"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.26", "matplotlib>=3.8", "gmsh>=4.11"]
+license = { text = "MIT" }
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["femverify"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["solver: CalculiX(ccx 또는 Docker 이미지 fol-ccx)가 있어야 돌아가는 시험"]

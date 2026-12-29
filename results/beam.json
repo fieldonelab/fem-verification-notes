@@ -1,0 +1,141 @@
+{
+ "theory": {
+  "I": 833.3333333333334,
+  "kappa": 0.8496732026143791,
+  "delta_eb": 0.19047619047619047,
+  "delta_shear": 0.0014571428571428572,
+  "delta_timoshenko": 0.19193333333333332,
+  "sigma_x50_top": 30.0,
+  "sigma_root_top": 60.0
+ },
+ "runs": {
+  "C3D8_1": {
+   "etype": "C3D8",
+   "nz": 1,
+   "tip_deflection": 0.12339,
+   "sigma_x50_top": 22.4967,
+   "n_nodes": 44,
+   "n_elements": 10
+  },
+  "C3D8_2": {
+   "etype": "C3D8",
+   "nz": 2,
+   "tip_deflection": 0.16682366666666665,
+   "sigma_x50_top": 28.5827,
+   "n_nodes": 189,
+   "n_elements": 80
+  },
+  "C3D8_4": {
+   "etype": "C3D8",
+   "nz": 4,
+   "tip_deflection": 0.18378904,
+   "sigma_x50_top": 30.21968,
+   "n_nodes": 1025,
+   "n_elements": 640
+  },
+  "C3D8_8": {
+   "etype": "C3D8",
+   "nz": 8,
+   "tip_deflection": 0.18879374074074076,
+   "sigma_x50_top": 30.37207777777778,
+   "n_nodes": 6561,
+   "n_elements": 5120
+  },
+  "C3D8R_1": {
+   "etype": "C3D8R",
+   "nz": 1,
+   "tip_deflection": 5.27902,
+   "sigma_x50_top": 7.9927e-12,
+   "n_nodes": 44,
+   "n_elements": 10
+  },
+  "C3D8R_2": {
+   "etype": "C3D8R",
+   "nz": 2,
+   "tip_deflection": 0.2507213333333333,
+   "sigma_x50_top": 19.763,
+   "n_nodes": 189,
+   "n_elements": 80
+  },
+  "C3D8R_4": {
+   "etype": "C3D8R",
+   "nz": 4,
+   "tip_deflection": 0.20273716,
+   "sigma_x50_top": 23.943459999999998,
+   "n_nodes": 1025,
+   "n_elements": 640
+  },
+  "C3D8R_8": {
+   "etype": "C3D8R",
+   "nz": 8,
+   "tip_deflection": 0.19354392592592592,
+   "sigma_x50_top": 26.652211111111114,
+   "n_nodes": 6561,
+   "n_elements": 5120
+  },
+  "C3D20_1": {
+   "etype": "C3D20",
+   "nz": 1,
+   "tip_deflection": 0.18808624999999998,
+   "sigma_x50_top": 29.99806666666667,
+   "n_nodes": 128,
+   "n_elements": 10
+  },
+  "C3D20_2": {
+   "etype": "C3D20",
+   "nz": 2,
+   "tip_deflection": 0.18996238095238094,
+   "sigma_x50_top": 30.00002,
+   "n_nodes": 621,
+   "n_elements": 80
+  },
+  "C3D20_4": {
+   "etype": "C3D20",
+   "nz": 4,
+   "tip_deflection": 0.19042366153846152,
+   "sigma_x50_top": 30.00003333333333,
+   "n_nodes": 3665,
+   "n_elements": 640
+  },
+  "C3D20_8": {
+   "etype": "C3D20",
+   "nz": 8,
+   "tip_deflection": 0.19057707555555553,
+   "sigma_x50_top": 30.000082352941178,
+   "n_nodes": 24705,
+   "n_elements": 5120
+  },
+  "C3D20R_1": {
+   "etype": "C3D20R",
+   "nz": 1,
+   "tip_deflection": 0.18852212499999998,
+   "sigma_x50_top": 29.999800000000004,
+   "n_nodes": 128,
+   "n_elements": 10
+  },
+  "C3D20R_2": {
+   "etype": "C3D20R",
+   "nz": 2,
+   "tip_deflection": 0.19015295238095237,
+   "sigma_x50_top": 29.999299999999998,
+   "n_nodes": 621,
+   "n_elements": 80
+  },
+  "C3D20R_4": {
+   "etype": "C3D20R",
+   "nz": 4,
+   "tip_deflection": 0.19047749230769231,
+   "sigma_x50_top": 29.9991,
+   "n_nodes": 3665,
+   "n_elements": 640
+  },
+  "C3D20R_8": {
+   "etype": "C3D20R",
+   "nz": 8,
+   "tip_deflection": 0.19059333333333334,
+   "sigma_x50_top": 29.9989,
+   "n_nodes": 24705,
+   "n_elements": 5120
+  }
+ }
+}
